@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Animated Square</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      background-color: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .square {
+      width: 100px;
+      height: 100px;
+      background-color: #3498db;
+      animation: moveSequence 6s ease-in-out forwards;
+    }
+
+    @keyframes moveSequence {
+      0% {
+        transform: translateX(0) rotate(0deg) scaleY(1) scaleX(1);
+      }
+      25% {
+        transform: translateX(300px);
+      }
+      40% {
+        transform: translateX(0px);
+      }
+      55% {
+        transform: rotate(360deg);
+      }
+      70% {
+        transform: scaleY(0.1);
+      }
+      85% {
+        transform: scaleX(5) scaleY(0.1);
+      }
+      100% {
+        transform: scaleX(100) scaleY(100);
+        background-color: #3498db;
+      }
+    }
+
+    /* Fade body background to blue at the end */
+    body.anim-done {
+      animation: bgBlue 1s forwards;
+    }
+
+    @keyframes bgBlue {
+      to {
+        background-color: #3498db;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="square" id="square"></div>
+
+  <script>
+    // After animation ends, change background color of body
+    const square = document.getElementById('square');
+    square.addEventListener('animationend', () => {
+      document.body.classList.add('anim-done');
+    });
+  </script>
+</body>
+</html>
